@@ -76,3 +76,7 @@ Indexes: `userID` (Queryable), `date` (Queryable, Sortable), `recordName` (Query
 ## iCalendar feed
 
 `docs/calendar.ics.js` is a Vercel serverless function (routed from `/calendar.ics` in `vercel.json`). It queries the public database for a `?user=` ID using `CLOUDKIT_API_TOKEN` and returns an RFC 5545 calendar. Because the app publishes only title, venue, and date, each event carries the show title as `SUMMARY`, the date as `DTSTART`, the venue as `LOCATION`, and a stable `UID` derived from the CloudKit record name so updates don't create duplicates. The function also emits role (in the summary), notes (`DESCRIPTION`), and ticket link (`URL`) when a record has them, but records written by the current app leave those fields empty.
+
+## Public site analytics
+
+Cloudflare Web Analytics counts visits to the public calendar landing page. Performer pages with a `?user=` identifier and all other URLs containing a query string or fragment are excluded. The iOS app and calendar feed do not load the beacon.

@@ -739,5 +739,24 @@
         overlay.focus();
     }
     </script>
+    <script>
+    (() => {
+      const home = 'https://taylordrew4u2.github.io/MyGigCalendar/';
+      // Skip identifiers, query strings, fragments and referring pages with private paths.
+      if (location.href !== home && location.href !== home + 'index.html') return;
+      if (document.referrer && !/^https?:\/\/[^/?#@]+\/$/.test(document.referrer)) return;
+      if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+
+      const script = document.createElement('script');
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      script.referrerPolicy = 'no-referrer';
+      // Pin the reviewed beacon. A changed script must be reviewed before updating this hash.
+      script.integrity = 'sha384-DSBfgE0somecFTMgit0M4sNXN8O0JQ/LGM3DGGPVvgXIPZvW+H1zSYjc6O83LLBv';
+      script.setAttribute('data-cf-beacon', '{"token":"6902745813e74dacb69eb37f4f714f4d"}');
+      script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      document.head.appendChild(script);
+    })();
+    </script>
 </body>
 </html>
